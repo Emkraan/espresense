@@ -45,7 +45,7 @@ jobs:
           curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VER}/gitleaks_${GL_VER}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 --log-opts="$GL_BASE..$GL_HEAD"
           echo "gitleaks: no new secrets in PR diff"
-      - name: No em or en dashes in Markdown
+      - name: No em dashes in Markdown (DASHES check)
         run: |
           python3 - << 'PYEOF'
           import os, sys
