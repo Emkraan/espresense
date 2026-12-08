@@ -8,7 +8,7 @@ Modifications by Emkraan (dated list, GPL-3.0 section 5(a) notice of changes):
               main/defaults.h): restart the node when WiFi or MQTT has been lost
               for the configured number of minutes. Default 0 (off).
 - 2026-12-08  Pointed the firmware update URL (main/Updater.cpp) at the releases of
-              github.com/Emkraan/espresense so nodes on this build keep receiving it.
+              github.com/Emkraan/homeassistant-espresense so nodes on this build keep receiving it.
 - 2026-12-08  Removed upstream project automation that does not apply to this fork
               (.github/FUNDING.yml, dependabot, release drafter, labelers, stale bot,
               ast-grep, flawfinder, UI build workflows, Claude workflows) and added
@@ -19,4 +19,4 @@ Third-party components bundled by the firmware keep their own licenses; see the
 component directories and managed_components for each license.
 
 Corresponding Source for this work is the repository this NOTICE ships in:
-https://github.com/Emkraan/espresense
+https://github.com/Emkraan/homeassistant-espresense

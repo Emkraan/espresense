@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/espresense.png" width="120" alt="ESPresense Emkraan build">
+  <img src=".github/homeassistant-espresense.png" width="120" alt="ESPresense Emkraan build">
 </p>
 
 <h1 align="center">ESPresense (Emkraan build)</h1>
@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Emkraan/espresense/releases"><img src="https://img.shields.io/github/v/release/Emkraan/espresense?style=for-the-badge&include_prereleases&color=6366F1" alt="Latest release" /></a>
-  <a href="https://github.com/Emkraan/espresense/releases"><img src="https://img.shields.io/badge/firmware-esp32%20%7C%20c3%20%7C%20c6%20%7C%20s3-6366F1?style=for-the-badge&logo=espressif" alt="Firmware binaries on GitHub Releases (no container image)" /></a>
-  <a href="https://github.com/Emkraan/espresense/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Emkraan/espresense/build.yml?style=for-the-badge" alt="Build status" /></a>
+  <a href="https://github.com/Emkraan/homeassistant-espresense/releases"><img src="https://img.shields.io/github/v/release/Emkraan/homeassistant-espresense?style=for-the-badge&include_prereleases&color=6366F1" alt="Latest release" /></a>
+  <a href="https://github.com/Emkraan/homeassistant-espresense/releases"><img src="https://img.shields.io/badge/firmware-esp32%20%7C%20c3%20%7C%20c6%20%7C%20s3-6366F1?style=for-the-badge&logo=espressif" alt="Firmware binaries on GitHub Releases (no container image)" /></a>
+  <a href="https://github.com/Emkraan/homeassistant-espresense/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Emkraan/homeassistant-espresense/build.yml?style=for-the-badge" alt="Build status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge" alt="License AGPL-3.0" /></a>
 </p>
 
@@ -77,8 +77,8 @@ Please also consider supporting the upstream project, whose work this build is m
 
 Firmware ships as GitHub Release assets, not a container image.
 
-1. Download `esp32.bin` (or your chip's file, for example `esp32c3.bin`) from the latest [release](https://github.com/Emkraan/espresense/releases).
-2. Update an existing ESPresense node over WiFi by sending it the release URL. Publish the URL as the payload to the node's `espresense/rooms/<room>/update/set` MQTT topic, for example `https://github.com/Emkraan/espresense/releases/latest/download/esp32.bin`.
+1. Download `esp32.bin` (or your chip's file, for example `esp32c3.bin`) from the latest [release](https://github.com/Emkraan/homeassistant-espresense/releases).
+2. Update an existing ESPresense node over WiFi by sending it the release URL. Publish the URL as the payload to the node's `espresense/rooms/<room>/update/set` MQTT topic, for example `https://github.com/Emkraan/homeassistant-espresense/releases/latest/download/esp32.bin`.
 3. Open the node's web portal, set `net_lost_reboot` to the number of minutes you want (15 is a good start), and save. Restart the node once so the setting is read at boot.
 4. Check it: the settings page lists `net_lost_reboot`, and the node's uptime sensor resets after the restart.
 

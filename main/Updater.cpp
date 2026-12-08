@@ -23,9 +23,9 @@ std::string updateUrl;
 
 std::string getFirmwareUrl() {
 #ifdef FIRMWARE
-    return "https://github.com/Emkraan/espresense/releases/latest/download/" FIRMWARE ".bin";
+    return "https://github.com/Emkraan/homeassistant-espresense/releases/latest/download/" FIRMWARE ".bin";
 #else
-    return "https://github.com/Emkraan/espresense/releases/latest/download/esp32.bin";
+    return "https://github.com/Emkraan/homeassistant-espresense/releases/latest/download/esp32.bin";
 #endif
 }
 

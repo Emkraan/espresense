@@ -1,43 +1,102 @@
-name: Bug report
-description: Create a report to help us improve
-labels:
-  - bug
+name: Bug Report
+description: Report a problem with the ESPresense integration
+labels: ["type:bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, please check [existing issues](https://github.com/Emkraan/homeassistant-espresense/issues) to avoid duplicates.
+
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      description: Found in HACS, Integrations, ESPresense
+      placeholder: "e.g. 2026.5.0-beta"
+    validations:
+      required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "e.g. 2026.5.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation method
+      options:
+        - HACS (custom repository)
+        - Manual
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Affected area
+      multiple: true
+      options:
+        - Setup / config flow
+        - Authentication / tokens
+        - Entities or platforms
+        - Diagnostics or logging
+        - Other
+    validations:
+      required: true
+
   - type: textarea
+    id: steps
     attributes:
-      label: Describe the bug
-      description: >-
-        A clear and concise description of what the bug is.  If it relates to
-        fingerprinting or presense please include the id you expect/monitor.
-  - type: input
-    attributes:
-      label: Version
-  - type: input
-    attributes:
-      label: Active scan enabled
-  - type: input
-    attributes:
-      label: Include filter
-  - type: input
-    attributes:
-      label: Exclude filter
-  - type: input
-    attributes:
-      label: Query filter
-  - type: input
-    attributes:
-      label: Firmware flavor
-  - type: input
-    attributes:
-      label: Device (be specific)
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
   - type: textarea
+    id: expected
     attributes:
-      label: Logs
-      description: >-
-        If possible, copy and paste any logs from the serial monitor from the
-        time that you see the bug.
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug logs
+      description: |
+        Enable debug logging by adding the following to `configuration.yaml`, then reproduce the issue and paste the relevant log lines here.
+        ```yaml
+        logger:
+          default: warning
+          logs:
+            custom_components.espresense: debug
+        ```
       render: text
-  - type: textarea
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
+      label: Pre-submission checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate
+          required: true
+        - label: I am using a supported version of Home Assistant (2024.1.0+)
+          required: true
+        - label: I have included debug logs if the issue is authentication or data related
+          required: false

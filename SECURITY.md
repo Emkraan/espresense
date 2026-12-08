@@ -1,17 +1,11 @@
 # Security Policy
 
-## Reporting a vulnerability
+## Reporting a Vulnerability
 
-Please report security problems privately through GitHub's private vulnerability
-reporting: open the repository's Security tab and choose "Report a vulnerability".
-Do not open a public issue for a vulnerability.
+Report security vulnerabilities privately via GitHub's [Report a vulnerability](https://github.com/Emkraan/homeassistant-espresense/security/advisories/new) form.
 
-You can expect an acknowledgement within a few days. Fixes ship as a new release;
-nodes that have `auto_update` on pick the release up on their next update check.
+Please do not disclose exploit details in a public issue. We aim to acknowledge reports within 72 hours and to ship a fix or mitigation as soon as practical.
 
-## Scope
+## Supported Versions
 
-This repository is a build of the ESPresense firmware with one added setting
-(`net_lost_reboot`). Vulnerabilities in the upstream firmware that are not specific
-to this build are best reported upstream at https://github.com/ESPresense/ESPresense
-as well, so every fork benefits.
+The latest release on the default branch is supported. Older tagged releases are best-effort.
