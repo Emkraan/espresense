@@ -5,8 +5,8 @@
   "version_scheme": "{upstream}-emkraan.{n}",
   "deploy_check": {
     "kind": "ha_device_sw_version",
-    "device_manufacturer": "ESPresense",
+    "device_manufacturer": "ESPresense (",
     "expect_prefix": "base_tag",
-    "note": "Node firmware versions are read from the Home Assistant device registry sw_version."
+    "note": "Firmware nodes report manufacturer \"ESPresense (<variant>)\"; plain \"ESPresense\" is the Companion integration (version 1.0.0) and is not a firmware node."
   }
 }
