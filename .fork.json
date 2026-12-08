@@ -1,0 +1,12 @@
+{
+  "upstream": "ESPresense/ESPresense",
+  "track": "release",
+  "base_tag": "v5.0.0",
+  "version_scheme": "{upstream}-emkraan.{n}",
+  "deploy_check": {
+    "kind": "ha_device_sw_version",
+    "device_manufacturer": "ESPresense",
+    "expect_prefix": "base_tag",
+    "note": "Node firmware versions are read from the Home Assistant device registry sw_version."
+  }
+}
