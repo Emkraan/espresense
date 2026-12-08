@@ -651,9 +651,9 @@ void loop() {
         }
 
         // Network-loss watchdog: reboot when WiFi or the MQTT broker has been gone for
-        // net_lost_reboot minutes (off by default). A minute is 12 slow-loop ticks of 5 s.
+        // net_lost_reboot minutes (off by default; a node with no broker configured is not penalised). A minute is 12 slow-loop ticks of 5 s.
         static uint32_t netLostTicks = 0;
-        if (netWatchdogTick(Network::isOnline(), mqtt::connected(), static_cast<uint32_t>(netLostMinutes) * 12, netLostTicks)) {
+        if (netWatchdogTick(Network::isOnline(), !Mqtt::configured() || Mqtt::connected(), static_cast<uint32_t>(netLostMinutes) * 12, netLostTicks)) {
             Log.printf("No WiFi or MQTT for %d minutes, restarting\n", netLostMinutes);
             esp_restart();
         }
