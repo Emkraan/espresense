@@ -16,6 +16,11 @@
 #define DEFAULT_WIFI_TIMEOUT 60
 #endif
 
+// Minutes without WiFi or MQTT before the running node reboots itself (0 = off).
+#ifndef DEFAULT_NET_LOST_REBOOT
+#define DEFAULT_NET_LOST_REBOOT 0
+#endif
+
 // Number of seconds to keep up captive portal (SoftAP) before rebooting
 #ifndef DEFAULT_PORTAL_TIMEOUT
 #define DEFAULT_PORTAL_TIMEOUT 300
