@@ -1,67 +1,35 @@
 name: CI
 
+# Thin caller. The base PR gate (issue declaration, gitleaks, ruff, no dashes) lives once in
+# Emkraan/.github/.github/workflows/reusable-pr-check.yml (standard: apollo
+# docs/standards/github-repo-standard.md Section 7). Repo-specific jobs go here and join the local
+# `ci` job, because the required status check is the bare context `ci`. `edited` re-runs the gate
+# when the PR body changes.
 on:
   pull_request:
     branches: [main]
+    types: [opened, edited, synchronize, reopened]
   merge_group:
   workflow_dispatch:
-
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  base:
+    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@main
+    with:
+      runs-on: '["ubuntu-latest"]'
+
   ci:
     name: ci
+    needs: [base]
+    if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      # Apollo github-repo-standard 15b: the PR body declares what it does to issues.
-      - name: PR declares its issue outcome
-        if: github.event_name == 'pull_request'
-        env:
-          CORE_SHA: ae250d3348a31d409939dd3f6a69cbc679df062f # build-standards-core v1.122.0
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-          PR_ISSUE_EXEMPT_AUTHORS: emkraan-deploy-bot,emkraan-deploy-bot[bot]
-          PR_ISSUE_APP_AUTHORS: emkraan-claudius[bot],emkraan-claudius
-        run: |
-          set -euo pipefail
-          curl -fsSL --connect-timeout 20 --max-time 60 --retry 5 --retry-delay 5 --retry-all-errors \
-            -o "$RUNNER_TEMP/core-ci.py" \
-            "https://raw.githubusercontent.com/Emkraan/build-standards-core/${CORE_SHA}/templates/overlay/scripts/core-ci.py"
-          python3 "$RUNNER_TEMP/core-ci.py" pr-issue
-      - name: Gitleaks secret scan (PR diff)
-        if: github.event_name == 'pull_request'
-        env:
-          GL_VER: "8.30.1"
-          GL_BASE: ${{ github.event.pull_request.base.sha }}
-          GL_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VER}/gitleaks_${GL_VER}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 --log-opts="$GL_BASE..$GL_HEAD"
-          echo "gitleaks: no new secrets in PR diff"
-      - name: No em dashes in Markdown (DASHES check)
-        run: |
-          python3 - << 'PYEOF'
-          import os, sys
-          skip = {'.git', '.github', 'node_modules', '__pycache__', 'dist', 'build', '.venv', 'vendor', 'target', 'managed_components', 'ui'}
-          # Fork: only the first-party Emkraan files are held to the rule, not upstream docs.
-          first_party = {'README.md', 'NOTICE', 'SECURITY.md'}
-          bad = []
-          for root, dirs, files in os.walk('.'):
-              dirs[:] = [d for d in dirs if d not in skip]
-              for f in files:
-                  if f in first_party and root == '.':
-                      t = open(os.path.join(root, f), encoding='utf-8').read()
-                      if any(c in t for c in '–—―'):
-                          bad.append(os.path.join(root, f))
-          if bad:
-              print('em/en dash found in:', *bad, sep='\n  ')
-              sys.exit(1)
-          print('no em/en dashes in first-party Markdown')
-          PYEOF
+      - name: Report pass
+        if: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+        run: echo "All checks passed"
+      - name: Report fail
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
