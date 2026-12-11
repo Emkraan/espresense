@@ -3,6 +3,7 @@
 
 Requires pyelftools. The ELF must contain DWARF debug information.
 """
+
 import argparse
 import sys
 from pathlib import Path
@@ -13,8 +14,13 @@ from elftools.elf.elffile import ELFFile
 
 DW_OP_fbreg = 0x91
 DW_OP_breg0, DW_OP_breg31 = 0x70, 0x8F
-QUALIFIERS = {"DW_TAG_typedef", "DW_TAG_const_type", "DW_TAG_volatile_type",
-              "DW_TAG_restrict_type", "DW_TAG_atomic_type"}
+QUALIFIERS = {
+    "DW_TAG_typedef",
+    "DW_TAG_const_type",
+    "DW_TAG_volatile_type",
+    "DW_TAG_restrict_type",
+    "DW_TAG_atomic_type",
+}
 
 
 def ref(die, name):
@@ -74,9 +80,13 @@ def on_stack(die, parser, version):
     if isinstance(location, LocationExpr):
         exprs = [location.loc_expr]
     else:
-        exprs = [entry.loc_expr for entry in location if isinstance(entry, LocationEntry)]
-    return any(expr and (expr[0] == DW_OP_fbreg or DW_OP_breg0 <= expr[0] <= DW_OP_breg31)
-               for expr in exprs)
+        exprs = [
+            entry.loc_expr for entry in location if isinstance(entry, LocationEntry)
+        ]
+    return any(
+        expr and (expr[0] == DW_OP_fbreg or DW_OP_breg0 <= expr[0] <= DW_OP_breg31)
+        for expr in exprs
+    )
 
 
 def function_of(die):
@@ -93,8 +103,9 @@ def function_of(die):
                 attr = declaration.attributes.get("DW_AT_name")
                 if attr:
                     break
-                declaration = (ref(declaration, "DW_AT_abstract_origin") or
-                               ref(declaration, "DW_AT_specification"))
+                declaration = ref(declaration, "DW_AT_abstract_origin") or ref(
+                    declaration, "DW_AT_specification"
+                )
             name = attr.value.decode() if attr else name
         parent = parent.get_parent()
     return name or "?"
@@ -112,13 +123,16 @@ def arrays_in_type(die, name, seen=frozenset()):
             yield name, size
     elif die.tag in {"DW_TAG_structure_type", "DW_TAG_class_type", "DW_TAG_union_type"}:
         for member in die.iter_children():
-            if member.tag != "DW_TAG_member" or (die.tag != "DW_TAG_union_type" and
-                                                "DW_AT_data_member_location" not in member.attributes):
+            if member.tag != "DW_TAG_member" or (
+                die.tag != "DW_TAG_union_type"
+                and "DW_AT_data_member_location" not in member.attributes
+            ):
                 continue
             attr = member.attributes.get("DW_AT_name")
             member_name = attr.value.decode() if attr else "<anonymous>"
-            yield from arrays_in_type(ref(member, "DW_AT_type"), f"{name}.{member_name}",
-                                      seen | {die.offset})
+            yield from arrays_in_type(
+                ref(member, "DW_AT_type"), f"{name}.{member_name}", seen | {die.offset}
+            )
 
 
 def scan(elf_path):
@@ -135,8 +149,13 @@ def scan(elf_path):
             source = source.value.decode() if source else ""
             # ESP-IDF can emit absolute paths or paths relative to the project root.
             parts = Path(source).parts
-            if not ("main" in parts or ("components" in parts and
-                    any(part in {"utils", "filtering"} for part in parts))):
+            if not (
+                "main" in parts
+                or (
+                    "components" in parts
+                    and any(part in {"utils", "filtering"} for part in parts)
+                )
+            ):
                 continue
             scanned = True
             for die in cu.iter_DIEs():
@@ -154,7 +173,9 @@ def scan(elf_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Find large stack buffers in project code")
+    parser = argparse.ArgumentParser(
+        description="Find large stack buffers in project code"
+    )
     parser.add_argument("elf")
     parser.add_argument("--limit", type=int, default=512)
     args = parser.parse_args()

@@ -20,6 +20,8 @@ jobs:
     uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@main
     with:
       runs-on: '["ubuntu-latest"]'
+      # tools/espota.py is third-party code (Ivan Grokhotkov, Pascal Gollor, Hristo Gochkov and others), kept verbatim.
+      ruff-exclude: tools/espota.py
 
   ci:
     name: ci
