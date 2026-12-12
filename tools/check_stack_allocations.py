@@ -80,9 +80,7 @@ def on_stack(die, parser, version):
     if isinstance(location, LocationExpr):
         exprs = [location.loc_expr]
     else:
-        exprs = [
-            entry.loc_expr for entry in location if isinstance(entry, LocationEntry)
-        ]
+        exprs = [entry.loc_expr for entry in location if isinstance(entry, LocationEntry)]
     return any(
         expr and (expr[0] == DW_OP_fbreg or DW_OP_breg0 <= expr[0] <= DW_OP_breg31)
         for expr in exprs
@@ -151,10 +149,7 @@ def scan(elf_path):
             parts = Path(source).parts
             if not (
                 "main" in parts
-                or (
-                    "components" in parts
-                    and any(part in {"utils", "filtering"} for part in parts)
-                )
+                or ("components" in parts and any(part in {"utils", "filtering"} for part in parts))
             ):
                 continue
             scanned = True
@@ -173,9 +168,7 @@ def scan(elf_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Find large stack buffers in project code"
-    )
+    parser = argparse.ArgumentParser(description="Find large stack buffers in project code")
     parser.add_argument("elf")
     parser.add_argument("--limit", type=int, default=512)
     args = parser.parse_args()

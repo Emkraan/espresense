@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Print serial output for N seconds: serial_log.py <port> [seconds=20]. Needs pyserial (in the IDF venv)."""
 
+import contextlib
 import sys
 import time
 
@@ -38,10 +39,8 @@ while time.time() < end:
         s.close()
         time.sleep(0.2)
         last = time.time()
-        try:
+        with contextlib.suppress(serial.SerialException):
             s = open_port(port)
-        except serial.SerialException:
-            pass
         continue
     if data:
         last = time.time()
